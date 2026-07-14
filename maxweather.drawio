@@ -1,0 +1,126 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36">
+  <diagram name="Page-1" id="9wpK60uCMxVcJGx_jNZv">
+    <mxGraphModel dx="2881" dy="1121" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="KlKLT-SyKchsbqxclKWq-1" parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;dashed=1;" value="" vertex="1">
+          <mxGeometry height="890" width="890" x="90" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="150" width="730" x="160" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-3" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1" value="(Multi AZ, 3 Availability Zones)" vertex="1">
+          <mxGeometry height="30" width="220" x="164.25" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-4" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws3.virtual_private_cloud;fillColor=#F58534;gradientColor=none;" value="10.0.0.0/16" vertex="1">
+          <mxGeometry height="54" width="79.5" x="100.5" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Public Subnets&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="90" x="480" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);" value="&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(0, 0, 0));&quot;&gt;ALB&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(0, 0, 0));&quot;&gt;internet-facing, HTTP 443&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(0, 0, 0));&quot;&gt;Listener rule: authenticate-cognito&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="190" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-7" parent="1" style="points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;fillColor=#FF6A00;strokeColor=none;shape=mxgraph.alibaba_cloud.alb_application_load_balancer_01;" value="" vertex="1">
+          <mxGeometry height="40.2" width="47.400000000000006" x="170" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;NAT Gateway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="430" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;Internet Gateway&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="670" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-12" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws3.vpc_nat_gateway;fillColor=#F58536;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="41.74" width="40" x="414" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-13" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws3.internet_gateway;fillColor=#F58534;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="40.7" width="39" x="660" y="281.04" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="550" width="740" x="159.75" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;b&gt;Private Subnets -- EKS Cluster&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="190" x="430" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-28" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="ALB Target group" vertex="1">
+          <mxGeometry height="60" width="640.5" x="209.75" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-29" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="Ingress resource: max-weather-api" vertex="1">
+          <mxGeometry height="60" width="640" x="210" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-30" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;span&gt;Service&lt;/span&gt;: max-weather-api (ClusterIP)" vertex="1">
+          <mxGeometry height="60" width="640" x="209.75" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;Deployment: max-weather-api&lt;/b&gt;&lt;div&gt;Pods scale: HPA + Keda (CPU/RPS)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="640" x="210" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontStyle=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="AWS ALB Controller" vertex="1">
+          <mxGeometry height="100" width="140" x="204.25" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;FluentBit/Loki&lt;/b&gt;&amp;nbsp;&lt;div&gt;(for application logs)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="140" x="374.25" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;Keda&lt;/b&gt;&lt;div&gt;for pods autoscaling with extra metrics/conditions&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="140" x="544.25" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);fontColor=light-dark(#000000,#000000);" value="&lt;b&gt;Keda&lt;/b&gt;&lt;div&gt;for pods autoscaling with extra metrics/conditions&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="141.5" x="714.25" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-39" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;" target="KlKLT-SyKchsbqxclKWq-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontColor=light-dark(#000000,#000000);fillColor=light-dark(#FFFFFF,#CCFFCC);" value="&lt;b&gt;Amazon ECR&lt;/b&gt;&lt;div&gt;Hosting App Docker image&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="326" x="164" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-24" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws3.ecr_registry;fillColor=#F58534;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="50" width="47.5" x="150" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-38" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-26" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontColor=light-dark(#000000,#000000);fillColor=light-dark(#FFFFFF,#CCFFCC);" value="&lt;b&gt;Secret Manager&lt;/b&gt;&lt;div&gt;Storing Google API Key, Cognito App Client Secret&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="326" x="580" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-34" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-35" connectable="0" parent="KlKLT-SyKchsbqxclKWq-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="api.maxweather.site" vertex="1">
+          <mxGeometry relative="1" x="-0.1603" as="geometry">
+            <mxPoint x="-18" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FF6666);" value="Route53 Hosted Zone&lt;div&gt;maxweather.site&lt;/div&gt;" vertex="1">
+          <mxGeometry height="75" width="140" x="-260" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-36" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FF6666);" value="AWS Cognito&lt;div&gt;User pool, authentication&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="140" x="-260" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-40" edge="1" parent="1" source="KlKLT-SyKchsbqxclKWq-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="KlKLT-SyKchsbqxclKWq-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="KlKLT-SyKchsbqxclKWq-41" parent="1" style="outlineConnect=0;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;shape=mxgraph.aws3.route_53;fillColor=#F58536;gradientColor=none;" value="" vertex="1">
+          <mxGeometry height="49.12" width="40.5" x="-270" y="232" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

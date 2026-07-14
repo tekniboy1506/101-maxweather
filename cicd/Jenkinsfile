@@ -1,0 +1,121 @@
+// Sample CI/CD pipeline for max-weather-api -- illustrative, not wired up to
+// a running Jenkins instance in this project.
+
+// This pipeline assumes an agent is installed in the same EKS Cluster as the app itself, with a ServiceAccount that has permissions to
+// - push to the ECR repo (max-weather-production)
+// - update the Deployment in the max-weather namespace
+pipeline {
+    agent eks-prod
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+    }
+
+    environment {
+        AWS_REGION       = 'ap-southeast-1'
+        AWS_ACCOUNT_ID   = '525391386584'
+        ECR_REPOSITORY   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/max-weather-production"
+        EKS_CLUSTER_NAME = 'production-cluster'
+        K8S_NAMESPACE    = 'max-weather'
+        DEPLOYMENT_NAME  = 'max-weather-api'
+        SERVICE_NAME     = 'max-weather-api'
+        CONTAINER_NAME   = 'max-weather-api'
+    }
+
+    stages {
+
+        stage('Determine image tag') {
+            when { branch 'main' }
+            steps {
+                script {
+                    env.IMAGE_TAG = sh(script: 'git rev-parse --short=12 HEAD', returnStdout: true).trim()
+                    echo "Building ${ECR_REPOSITORY}:${env.IMAGE_TAG}"
+                }
+            }
+        }
+
+        stage('Build image') {
+            when { branch 'main' }
+            steps {
+                sh "docker build -t ${ECR_REPOSITORY}:${IMAGE_TAG} app/"
+            }
+        }
+
+        stage('Push to ECR') {
+            when { branch 'main' }
+            steps {
+                // No Jenkins-managed AWS credential here -- the agent pod's own
+                // ServiceAccount is IRSA-annotated, so `aws` picks up push
+                // permissions on max-weather-production from its ambient
+                // pod identity, same mechanism the app itself uses for Secrets
+                // Manager.
+                sh """
+                    aws ecr get-login-password --region ${AWS_REGION} \\
+                      | docker login --username AWS --password-stdin ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+                    docker push ${ECR_REPOSITORY}:${IMAGE_TAG}
+                """
+            }
+        }
+
+        stage('Deploy to EKS') {
+            when { branch 'main' }
+            steps {
+                // Agent runs in-cluster and already has a kubeconfig/context
+                // for this cluster via its own ServiceAccount -- no
+                // `aws eks update-kubeconfig` or credential binding needed,
+                // just the RBAC permissions noted at the top of this file.
+                sh """
+
+                    sed -i "s#__IMAGE_TAG__#${IMAGE_TAG}#" deployment/deployment.yaml
+
+                    kubectl apply -f deployment/
+                    kubectl rollout status deployment/${DEPLOYMENT_NAME} --timeout=180s
+                """
+            }
+        }
+
+        stage('Smoke test /geocode') {
+            when { branch 'main' }
+            steps {
+                // Same in-cluster identity as the Deploy stage -- no
+                // separate credential/kubeconfig setup needed.
+                sh """
+                    kubectl port-forward svc/${SERVICE_NAME} 18080:80 > /tmp/port-forward.log 2>&1 &
+                    PF_PID=\$!
+                    trap 'kill \$PF_PID || true' EXIT
+
+                    # Give the port-forward a moment to establish.
+                    for i in \$(seq 1 10); do
+                      curl -s -o /dev/null "http://localhost:18080/healthz" && break
+                      sleep 1
+                    done
+
+                    STATUS=\$(curl -s -o /tmp/geocode-response.json -w "%{http_code}" "http://localhost:18080/geocode?address=Singapore")
+                    echo "HTTP status: \$STATUS"
+                    cat /tmp/geocode-response.json
+
+                    if [ "\$STATUS" != "200" ]; then
+                      echo "Smoke test failed: expected 200, got \$STATUS"
+                      exit 1
+                    fi
+
+                    grep -q '"lat"' /tmp/geocode-response.json || (echo "Response missing 'lat' field"; exit 1)
+                    grep -q '"lng"' /tmp/geocode-response.json || (echo "Response missing 'lng' field"; exit 1)
+                """
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker image prune -f || true'
+        }
+        success {
+            echo "Deployed ${env.ECR_REPOSITORY}:${env.IMAGE_TAG} to ${env.EKS_CLUSTER_NAME}/${env.K8S_NAMESPACE}"
+        }
+        failure {
+            echo 'Pipeline failed -- check the stage logs above for which step broke.'
+        }
+    }
+}

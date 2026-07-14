@@ -1,0 +1,31 @@
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: max-weather-api
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/healthcheck-path: /healthz
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:ap-southeast-1:525391386584:certificate/69d1a393-4863-462b-b091-23f284b37b6e"
+    alb.ingress.kubernetes.io/auth-type: cognito
+    alb.ingress.kubernetes.io/auth-idp-cognito: |
+      {"UserPoolArn":"arn:aws:cognito-idp:ap-southeast-1:525391386584:userpool/ap-southeast-1_g9zkDXpyu","UserPoolClientId":"3dok4jlbmcml53otbkka8h94so","UserPoolDomain":"maxweather-prod"}
+    alb.ingress.kubernetes.io/auth-scope: "openid email profile"
+    alb.ingress.kubernetes.io/auth-session-cookie: AWSELBAuthSessionCookie
+    alb.ingress.kubernetes.io/auth-on-unauthenticated-request: authenticate
+spec:
+  ingressClassName: alb
+  rules:
+    - host: api.maxweather.site
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: max-weather-api
+                port:
+                  name: http

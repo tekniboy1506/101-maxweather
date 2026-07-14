@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: max-weather-api
+  labels:
+    app: max-weather-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: max-weather-api
+  template:
+    metadata:
+      labels:
+        app: max-weather-api
+    spec:
+      serviceAccountName: max-weather-api
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+        - name: max-weather-api
+          # __IMAGE_TAG__ is substituted by the CI pipeline (cicd/Jenkinsfile)
+          # with the short commit SHA it just built and pushed. For manual
+          # `kubectl apply`, replace it yourself first.
+          image: "525391386584.dkr.ecr.ap-southeast-1.amazonaws.com/max-weather-production:__IMAGE_TAG__"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: AWS_REGION
+              value: "ap-southeast-1"
+            - name: GOOGLE_API_KEY_SECRET_NAME
+              value: "max-weather/production/google-api-key"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
